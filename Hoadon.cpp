@@ -5,7 +5,6 @@
 #include <limits>
 using namespace std;
 
-// ================= CLASS NGUOI MUA =================
 class NguoiMua {
 private:
     string maNguoimua;
@@ -38,7 +37,7 @@ public:
         hoten = ten;
     }
 
-    // Nhap thong tin nguoi mua
+    
     void Nhap() {
         cout << "Ma nguoi mua: ";
         getline(cin, maNguoimua);
@@ -53,7 +52,6 @@ public:
         getline(cin, sodienthoai);
     }
 
-    // Xuat thong tin nguoi mua
     void Xuat() {
         cout << "Ma nguoi mua: " << maNguoimua << endl;
         cout << "Ho ten: " << hoten << endl;
@@ -62,7 +60,6 @@ public:
     }
 };
 
-// ================= CLASS NGUOI BAN =================
 class NguoiBan {
 private:
     string maNguoiban;
@@ -71,7 +68,7 @@ private:
     string sodienthoai;
 
 public:
-    // Constructor khong tham so
+    
     NguoiBan() {
         maNguoiban = "";
         hoten = "";
@@ -79,7 +76,7 @@ public:
         sodienthoai = "";
     }
 
-    // Constructor co tham so
+  
     NguoiBan(string ma, string ten, string dc, string sdt) {
         maNguoiban = ma;
         hoten = ten;
@@ -95,7 +92,7 @@ public:
         hoten = ten;
     }
 
-    // Nhap thong tin nguoi ban
+    
     void Nhap() {
         cout << "Ma nguoi ban: ";
         getline(cin, maNguoiban);
@@ -110,7 +107,7 @@ public:
         getline(cin, sodienthoai);
     }
 
-    // Xuat thong tin nguoi ban
+    
     void Xuat() {
         cout << "Ma nguoi ban: " << maNguoiban << endl;
         cout << "Ho ten: " << hoten << endl;
@@ -119,7 +116,6 @@ public:
     }
 };
 
-// ================= CLASS HOA DON =================
 class HoaDon {
 private:
     string mahoadon;
@@ -128,12 +124,11 @@ private:
     double dongia;
     string ngaytao;
 
-    // Hoa don chua doi tuong nguoi mua va nguoi ban
     NguoiMua nguoimua;
     NguoiBan nguoiban;
 
 public:
-    // Constructor khong tham so
+    
     HoaDon() {
         mahoadon = "";
         tensanpham = "";
@@ -142,7 +137,7 @@ public:
         ngaytao = "";
     }
 
-    // Constructor co tham so
+  
     HoaDon(string ma, string ten, int sl, double dg,
            string ngay, NguoiMua nm, NguoiBan nb) {
 
@@ -155,12 +150,12 @@ public:
         nguoiban = nb;
     }
 
-    // Tinh thanh tien
+    
     double Thanhtien() {
         return soluong * dongia;
     }
 
-    // Tinh giam gia 5%
+    
     double Giamgia() {
         if (Thanhtien() > 10000000) {
             return Thanhtien() * 0.05;
@@ -168,12 +163,12 @@ public:
         return 0;
     }
 
-    // Tinh tong tien
+    
     double Tongtien() {
         return Thanhtien() - Giamgia();
     }
 
-    // Nhap thong tin hoa don
+    
     void Nhap() {
         cout << "Ma hoa don: ";
         getline(cin, mahoadon);
@@ -193,7 +188,6 @@ public:
         getline(cin, ngaytao);
     }
 
-    // Nhap tat ca thong tin
     void NhapTatCa() {
         cout << "\n========== NHAP NGUOI MUA ==========\n";
         nguoimua.Nhap();
@@ -205,7 +199,7 @@ public:
         Nhap();
     }
 
-    // Xuat tat ca thong tin
+    
     void Xuat() {
         cout << "\n========== THONG TIN NGUOI MUA ==========\n";
         nguoimua.Xuat();
@@ -228,7 +222,6 @@ public:
     }
 };
 
-// ================= HAM MAIN =================
 int main() {
     HoaDon hd;
 
